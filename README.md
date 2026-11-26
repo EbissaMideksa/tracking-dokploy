@@ -44,3 +44,4 @@ SEED_ON_START=0
 
 File uploads are stored in `public/uploads` and persisted via Docker volume `uploads_data`.
 The `/storage` page provides upload/list/download/delete for stored files.
+# tracking-dokploy
