@@ -1,0 +1,21 @@
+# ── Development image ─────────────────────────────────────────────────────────
+# No build step. Source is mounted live; Next.js runs in dev mode with HMR.
+FROM node:20-alpine
+
+RUN apk add --no-cache libc6-compat
+
+WORKDIR /app
+
+# Install dependencies first (cached layer unless package.json changes)
+COPY package*.json ./
+RUN npm ci --ignore-scripts
+
+# Prisma generate needs a placeholder DB URL at image-build time
+COPY prisma ./prisma
+COPY prisma.config.ts ./prisma.config.ts
+RUN DATABASE_URL="postgresql://x:x@x:5432/x" npx prisma generate
+
+# The rest of the source is mounted as a volume at runtime — not baked in
+EXPOSE 3000
+
+CMD ["npm", "run", "dev"]
