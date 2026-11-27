@@ -2,8 +2,12 @@
 import Redis from "ioredis"
 
 const redisOptions = {
-  maxRetriesPerRequest: null,
+  // Fail fast when Redis is unreachable instead of retrying forever
+  // (maxRetriesPerRequest: null hangs the request and surfaces as a timeout).
+  maxRetriesPerRequest: 3,
   enableReadyCheck: false,
+  connectTimeout: 5000,
+  retryStrategy: (times: number) => Math.min(times * 100, 3000),
 }
 
 export const redis = new Redis(

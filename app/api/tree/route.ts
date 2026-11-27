@@ -56,6 +56,13 @@ export async function GET() {
     }
   })
 
+  // No org unit in scope for this user (e.g. empty/unseeded DB, or the user's
+  // org unit path matches no unit). Return null instead of crashing so the
+  // client renders "no structure" rather than a 500.
+  if (!root) {
+    return NextResponse.json(null)
+  }
+
   function addCounts(node: any): any {
     let total = countMap.get(node.id) || 0
 
