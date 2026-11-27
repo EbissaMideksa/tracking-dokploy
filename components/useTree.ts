@@ -8,9 +8,13 @@ export function useTree() {
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
 
   async function loadTree() {
-    const res = await fetch("/api/tree")
-    const data = await res.json()
-    setTree(data)
+    try {
+      const res = await fetch("/api/tree")
+      const data = await res.json()
+      setTree(data ?? null)
+    } catch {
+      setTree(null)
+    }
   }
 
   useEffect(() => {

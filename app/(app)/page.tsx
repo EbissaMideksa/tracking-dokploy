@@ -140,7 +140,7 @@ export default function DashboardPage() {
     }
   })
 
-  if (!tree || !role) return (
+  if (!role) return (
     <div className="flex h-full items-center justify-center bg-slate-50">
       <div className="flex items-center gap-2">
         {[0, 1, 2].map(i => (
@@ -153,6 +153,18 @@ export default function DashboardPage() {
             }}
           />
         ))}
+      </div>
+    </div>
+  )
+
+  if (!tree) return (
+    <div className="flex h-full items-center justify-center bg-slate-50 p-6">
+      <div className="text-center">
+        <div className="mb-3 text-2xl">🏢</div>
+        <p className="text-sm font-semibold text-slate-900">No organization data</p>
+        <p className="text-xs text-slate-500">
+          The organization tree is empty. Seed the database or contact your administrator.
+        </p>
       </div>
     </div>
   )
