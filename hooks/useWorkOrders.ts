@@ -4,7 +4,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react"
 import { useLiveChannel } from "@/hooks/useLiveChannel"
-import type { WorkOrder } from "@/app/(workorders)/workorders/_components/types"
+import type { WorkOrder } from "@/app/(app)/(workorders)/workorders/_components/types"
 
 export type { WorkOrder } // re-export so existing `import { WorkOrder } from "@/hooks/useWorkOrders"` call sites keep working
 

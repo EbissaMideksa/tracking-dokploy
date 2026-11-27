@@ -10,7 +10,7 @@ import {
 import { useLiveChannel } from "@/hooks/useLiveChannel"
 import { useTree } from "@/components/useTree"
 import { usePermissionGuard } from "@/hooks/usePermissionGuard"
-import OrgTree from "@/app/(workorders)/workorders/_components/OrgTree"
+import OrgTree from "@/app/(app)/(workorders)/workorders/_components/OrgTree"
 import {
   Package, PackageCheck, Activity, Users, ClipboardList,
   Lock, RefreshCw, Filter, X, Cpu, Wrench, AlertTriangle,
